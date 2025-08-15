@@ -1,0 +1,11 @@
+model VerificationCode {
+    id         Int      @id @default(autoincrement())
+    user       User?    @relation(fields: [userId], references: [id])
+    userId     Int?
+    code       String
+    expireDate DateTime @default(dbgenerated("now() + interval '15 minutes'"))
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+
+    @@map("verification_codes")
+}
