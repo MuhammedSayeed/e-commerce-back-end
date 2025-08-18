@@ -1,0 +1,26 @@
+model Product {
+  id          Int         @id @default(autoincrement())
+  slug        String      @unique
+  type        ProductType
+  categoryId  Int         @map("category_id")
+  category    Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  variants    Variant[]
+  name        String
+  description String
+  price       Decimal     @db.Decimal(10, 2)
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+
+  @@index([categoryId])
+  @@index([price])
+  @@index([name])
+  @@index([categoryId, price])
+  @@index([createdAt])
+  @@index([slug])
+  @@map("products")
+}
+
+enum ProductType {
+  tops
+  bottoms
+}

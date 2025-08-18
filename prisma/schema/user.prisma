@@ -1,14 +1,14 @@
 model User {
-    id                Int                @id @default(autoincrement())
-    name              String
-    email             String             @unique
-    password          String
-    phone             String
-    role              String             @default("user")
-    passwordChangedAt DateTime?
-    createdAt         DateTime           @default(now())
-    updatedAt         DateTime           @updatedAt
-    VerificationCode  VerificationCode[]
+  id                Int                @id @default(autoincrement())
+  name              String
+  email             String             @unique
+  password          String
+  phone             String
+  role              String             @default("user")
+  passwordChangedAt DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  verificationCode  VerificationCode[]
 
-    @@map("users")
+  @@map("users")
 }
