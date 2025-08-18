@@ -16,7 +16,7 @@ const getAllProducts = catchError(async (req, res) => {
 
     res.status(200).json({
         status: "success",
-        data: products
+        data: products.length ? products : []
     })
 })
 const getProductById = catchError(async (req, res) => {
@@ -43,39 +43,28 @@ const getProductById = catchError(async (req, res) => {
         status: "success",
         data: product
     })
+
 })
 const createProduct = catchError(async (req, res) => {
     const { name, price, description, categoryId, type } = req.body;
     const slug = slugify(name);
 
-    const product = await prisma.product.findUnique({
-        where: {
-            slug
-        }
-    })
-
-    if (product) return res.status(201).json({
-        status: "false"
-    })
-
-    const newProduct = await prisma.product.create({
-        data: {
+    const product = await prisma.product.create({
+        data:{
             name,
             slug,
-            price,
+            type,
             description,
-            categoryId,
-            type
-        },
-        include: {
-            category: true
+            price,
+            categoryId
         }
     })
 
     res.status(201).json({
         status: "success",
-        data: newProduct
+        data: product
     })
+
 })
 const deleteProduct = catchError(async (req, res) => {
     const { id } = req.params;
