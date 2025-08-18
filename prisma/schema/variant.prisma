@@ -1,0 +1,16 @@
+model Variant {
+  id        Int           @id @default(autoincrement())
+  productId Int           @map("product_id")
+  product   Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  color     String
+  sizes     VariantSize[]
+  images    String[]
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+
+  @@unique([productId, color], name: "unique_product_color")
+  @@index([productId])
+  @@index([color])
+  @@index([productId, color])
+  @@map("variants")
+}

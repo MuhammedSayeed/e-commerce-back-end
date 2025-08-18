@@ -2,6 +2,8 @@ import express, { Request, Response, Application } from 'express';
 import dotenv from 'dotenv';
 import { globalErrorMiddleware } from './middleware/globalErrorMiddleware';
 import userRouter from "./modules/user/router"
+import categoryRouter from "./modules/category/router"
+import productRouter from "./modules/product/router"
 import cors from 'cors';
 dotenv.config();
 
@@ -26,6 +28,8 @@ app.get('/', (req: Request, res: Response) => {
     res.send('Hello World!');
 })
 app.use(`${ENDPOINTBASE}/users`, userRouter)
+app.use(`${ENDPOINTBASE}/categories`, categoryRouter)
+app.use(`${ENDPOINTBASE}/products`, productRouter)
 
 app.use(globalErrorMiddleware)
 
